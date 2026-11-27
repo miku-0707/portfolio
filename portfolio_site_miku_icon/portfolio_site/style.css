@@ -396,9 +396,14 @@ img { display: block; max-width: 100%; }
   .work-summary strong { font-size: 15px; }
   .work-summary span { display: none; }
   .profile-content, .detail-layout { grid-template-columns: 1fr; padding: 22px; }
+  .page-shell:has(#shopCardImage) .detail-heading h1 {
+    font-size: clamp(15px, 5.6vw, 25px);
+    white-space: nowrap;
+  }
   .detail-layout > img,
   .detail-layout > .card-slider { justify-self: center; }
   .profile-avatar { width: 210px; margin: 0 auto; }
+  .profile-name-en + p { word-break: keep-all; }
   .profile-data div { grid-template-columns: 90px 1fr; }
 }
 

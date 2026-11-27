@@ -41,16 +41,11 @@
       <img 
        id="shopCardImage"
        src="images/shop-card.png" 
-       alt="ショップカードの作品画像">
+       alt="ショップカードの表面">
 
 
-      <button
-      id="rightArrow"  
-      class="card-arrow"
-      onclick="toggleShopCard()"
-    >
-      ≫
-    </button>
+      <button class="card-face-toggle" type="button" aria-controls="shopCardImage"
+        onclick="toggleShopCard(this)">裏面を見る</button>
 
   </div>
 
@@ -82,16 +77,13 @@
 <script>
   let isShopFront = true;
 
-  function toggleShopCard() {
+  function toggleShopCard(button) {
     const image = document.getElementById("shopCardImage");
+    isShopFront = !isShopFront;
+    image.src = isShopFront ? "images/shop-card.png" : "images/shop-card-back.png";
+    image.alt = isShopFront ? "ショップカードの表面" : "ショップカードの裏面";
 
-    if (isShopFront) {
-      image.src = "images/shop-card-back.png";
-      isShopFront = false;
-    } else {
-      image.src = "images/shop-card.png";
-      isShopFront = true;
-    }
+    button.textContent = isShopFront ? "裏面を見る" : "表面を見る";
   }
 </script>
 

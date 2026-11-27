@@ -44,16 +44,11 @@
         <img  
           id="businessCardImage" 
           src="images/business-card.png"  
-          alt="名刺デザインの作品画像" 
+          alt="名刺デザインの表面" 
         > 
  
-        <button  
-          id="rightArrow"  
-          class="card-arrow"  
-          onclick="toggleCard()"  
-        >  
-          ≫  
-        </button>  
+        <button class="card-face-toggle" type="button" aria-controls="businessCardImage"
+          onclick="toggleCard(this)">裏面を見る</button>
  
       </div> 
  
@@ -94,17 +89,14 @@
   <script> 
     let isFront = true; 
  
-    function toggleCard() { 
+    function toggleCard(button) {
       const image = document.getElementById("businessCardImage"); 
- 
-      if (isFront) { 
-        image.src = "images/business-card-back.png"; 
-        isFront = false; 
-      } else { 
-        image.src = "images/business-card.png"; 
-        isFront = true; 
-      } 
-    } 
+      isFront = !isFront;
+      image.src = isFront ? "images/business-card.png" : "images/business-card-back.png";
+      image.alt = isFront ? "名刺デザインの表面" : "名刺デザインの裏面";
+
+      button.textContent = isFront ? "裏面を見る" : "表面を見る";
+    }
   </script> 
  
 <script src="work-swipe.js"></script>

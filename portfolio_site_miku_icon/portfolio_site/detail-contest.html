@@ -60,11 +60,11 @@
             <img id="pukSymbolImage" src="images/puk-symbol-color.png" width="230" height="313"
               alt="劇団プークのシンボルマークのカラー版（表面）">
             <button class="card-face-toggle" type="button" aria-controls="pukSymbolImage"
-              onclick="togglePukSymbol(this)">モノクロ版</button>
+              onclick="togglePukSymbol(this)">モノクロ版 》</button>
           </div>
           <div class="detail-copy">
             <h2>作品について</h2>
-            <p>　「人形劇団プーク100周年記念シンボルマーク」の公募に応募するために制作した作品です。</p>
+            <p>「人形劇団プーク100周年記念シンボルマーク」の公募に応募するために制作した作品です。</p>
             <p class="contest-description">　劇団プークの「P」の文字をモチーフに、鳥の形をした帽子をかぶせたデザインにしました。「P」の文字の一部に「100」の数字を取り入れ、100周年を表現しました。赤・青・白の３色を使用し、明るく印象に残りやすい配色にするとともに、モノクロでもデザインの特徴が伝わるように工夫しました。丸みのある形や鳥の帽子で人形劇の楽しさや遊び心を表現し、子どもから大人まで親しみやすいデザインを意識しました。</p>
             <p class="tool-label">使用ツール：Illustrator</p>
           </div>
@@ -116,7 +116,7 @@
     isPukFront = !isPukFront;
     image.src = isPukFront ? "images/puk-symbol-color.png" : "images/puk-symbol-monochrome.png";
     image.alt = isPukFront ? "劇団プークのシンボルマークのカラー版（表面）" : "劇団プークのシンボルマークのモノクロ版（裏面）";
-    button.textContent = isPukFront ? "モノクロ版" : "カラー版";
+    button.textContent = isPukFront ? "モノクロ版 》" : "《 カラー版";
   }
 </script>
 <script src="work-swipe.js?v=20261202-contest"></script>

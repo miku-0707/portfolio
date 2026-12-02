@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>コンテスト</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261202-contest-3">
   <link rel="icon" type="image/png" href="images/miku-tab-icon.png">
 </head>
 
@@ -26,36 +26,52 @@
 
 <main class="page-shell" data-work-previous="detail-photoshop.html" data-work-next="detail-business-card.html">
 
-  <a class="back-link" href="works.html">
-    ← 作品一覧に戻る
-  </a>
-
-  <div class="detail-heading">
-    <h1>トートバックコンテスト</h1>
+  <div class="contest-toolbar">
+    <a class="back-link" href="works.html">← 作品一覧に戻る</a>
+    <div class="contest-switcher" role="group" aria-label="コンテスト作品を切り替える">
+      <button type="button" aria-controls="tote-slide" aria-pressed="true">トートバッグ</button>
+      <button type="button" aria-controls="puk-slide" aria-pressed="false">劇団プーク</button>
+    </div>
   </div>
 
-  <section class="detail-layout">
+  <div class="contest-viewport">
+    <div class="contest-slides" data-active-slide="0">
+      <section class="contest-slide" id="tote-slide" aria-labelledby="tote-title">
+        <div class="detail-heading">
+          <h1 id="tote-title">トートバックコンテスト</h1>
+        </div>
+        <div class="detail-layout">
+          <img src="images/contest.png" alt="コンテスト作品画像">
+          <div class="detail-copy">
+            <h2>作品について</h2>
+            <p>「まいにち」のコンテストに応募するために制作した作品です。</p>
+            <p>　私の毎日は、愛猫と一緒に眠る時間です。愛猫が眠っている姿は、まるでアンモナイトのように見えます。そんな姿を眺めながら隣で一緒に眠ると、心が落ち着き、幸せな気持ちになります。何気ない毎日の時間ですが、私にとって大切な宝物です。</p>
+            <p class="tool-label">使用ツール：Illustrator</p>
+          </div>
+        </div>
+      </section>
 
-    <img src="images/contest.png" alt="コンテスト作品画像">
-
-    <div class="detail-copy">
-
-      <h2>作品について</h2>
-
-      <p>
-       「まいにち」のコンテストに応募するために制作した作品です。
-    </p>
-     <p>
-      　私の毎日は、愛猫と一緒に眠る時間です。愛猫が眠っている姿は、まるでアンモナイトのように見えます。そんな姿を眺めながら隣で一緒に眠ると、心が落ち着き、幸せな気持ちになります。何気ない毎日の時間ですが、私にとって大切な宝物です。
-     </p>
-
-      <p class="tool-label">
-        使用ツール：Illustrator
-      </p>
-
+      <section class="contest-slide" id="puk-slide" aria-labelledby="puk-symbol-title" inert>
+        <div class="detail-heading">
+          <h1 id="puk-symbol-title">劇団プークのシンボルマーク</h1>
+        </div>
+        <div class="detail-layout">
+          <div class="card-slider">
+            <img id="pukSymbolImage" src="images/puk-symbol-color.png" width="230" height="313"
+              alt="劇団プークのシンボルマークのカラー版（表面）">
+            <button class="card-face-toggle" type="button" aria-controls="pukSymbolImage"
+              onclick="togglePukSymbol(this)">モノクロ版</button>
+          </div>
+          <div class="detail-copy">
+            <h2>作品について</h2>
+            <p>　「人形劇団プーク100周年記念シンボルマーク」の公募に応募するために制作した作品です。</p>
+            <p class="contest-description">　劇団プークの「P」の文字をモチーフに、鳥の形をした帽子をかぶせたデザインにしました。「P」の文字の一部に「100」の数字を取り入れ、100周年を表現しました。赤・青・白の３色を使用し、明るく印象に残りやすい配色にするとともに、モノクロでもデザインの特徴が伝わるように工夫しました。丸みのある形や鳥の帽子で人形劇の楽しさや遊び心を表現し、子どもから大人まで親しみやすいデザインを意識しました。</p>
+            <p class="tool-label">使用ツール：Illustrator</p>
+          </div>
+        </div>
+      </section>
     </div>
-
-  </section>
+  </div>
 
 </main>
 
@@ -63,6 +79,46 @@
   <p>© 2026 Miku Toda</p>
 </footer>
 
-<script src="work-swipe.js"></script>
+<script>
+  (() => {
+    const track = document.querySelector('.contest-slides');
+    const work = track.closest('main');
+    const slides = Array.from(track.children);
+    const buttons = Array.from(work.querySelectorAll('.contest-switcher button'));
+    let active = 0;
+
+    function showSlide(index) {
+      if (index === active) return;
+      if (slides[active].contains(document.activeElement)) buttons[index].focus({ preventScroll: true });
+
+      active = index;
+      track.dataset.activeSlide = String(index);
+      slides.forEach((slide, position) => slide.toggleAttribute('inert', position !== index));
+      buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
+    }
+
+    buttons.forEach((button, index) => button.addEventListener('click', () => showSlide(index)));
+    work.addEventListener('work-navigate', (event) => {
+      const next = active + (event.detail === 'next' ? 1 : -1);
+      if (next < 0 || next >= slides.length) return;
+
+      event.preventDefault();
+      showSlide(next);
+    });
+
+    if (location.hash === '#work-previous') showSlide(slides.length - 1);
+  })();
+
+  let isPukFront = true;
+
+  function togglePukSymbol(button) {
+    const image = document.getElementById("pukSymbolImage");
+    isPukFront = !isPukFront;
+    image.src = isPukFront ? "images/puk-symbol-color.png" : "images/puk-symbol-monochrome.png";
+    image.alt = isPukFront ? "劇団プークのシンボルマークのカラー版（表面）" : "劇団プークのシンボルマークのモノクロ版（裏面）";
+    button.textContent = isPukFront ? "モノクロ版" : "カラー版";
+  }
+</script>
+<script src="work-swipe.js?v=20261202-contest"></script>
 </body>
 </html>

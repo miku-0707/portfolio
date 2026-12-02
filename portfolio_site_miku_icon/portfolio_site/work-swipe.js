@@ -6,6 +6,9 @@
   if (location.hash === '#work-previous') work.classList.add('work-enter-previous');
 
   function move(direction) {
+    const event = new CustomEvent('work-navigate', { cancelable: true, detail: direction });
+    if (!work.dispatchEvent(event)) return;
+
     const page = direction === 'next' ? work.dataset.workNext : work.dataset.workPrevious;
     location.assign(`${page}#work-${direction}`);
   }

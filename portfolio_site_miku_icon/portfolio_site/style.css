@@ -404,7 +404,7 @@ img { display: block; max-width: 100%; }
   .detail-layout > .card-slider { justify-self: center; }
   .profile-avatar { width: 210px; margin: 0 auto; }
   .profile-name, .profile-name-en { text-align: center; }
-  .profile-name-en { text-indent: 0; }
+  .profile-name-en { text-indent: 0; transform: translateX(-5px); }
   .profile-name-en + p { word-break: keep-all; }
   .profile-data div { grid-template-columns: 90px 1fr; }
 }

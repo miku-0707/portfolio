@@ -230,7 +230,7 @@ img { display: block; max-width: 100%; }
 .profile-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
 .profile-avatar span { color: #bfa9a2; font-weight: 800; }
 .profile-name { margin: 0; font-size: 25px; font-weight: 800; }
-.profile-name-en { margin: -2px 0 18px; color: var(--muted); font-size: 12px; }
+.profile-name-en { margin: -2px 0 18px; color: var(--muted); font-size: 12px; text-indent: 2em; }
 .profile-data { margin: 24px 0 0; }
 .profile-data div { display: grid; grid-template-columns: 110px 1fr; padding: 10px 0; border-bottom: 1px dashed var(--line); }
 .profile-data dt { font-weight: 800; }
@@ -403,6 +403,8 @@ img { display: block; max-width: 100%; }
   .detail-layout > img,
   .detail-layout > .card-slider { justify-self: center; }
   .profile-avatar { width: 210px; margin: 0 auto; }
+  .profile-name, .profile-name-en { text-align: center; }
+  .profile-name-en { text-indent: 0; }
   .profile-name-en + p { word-break: keep-all; }
   .profile-data div { grid-template-columns: 90px 1fr; }
 }

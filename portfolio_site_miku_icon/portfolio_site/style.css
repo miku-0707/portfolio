@@ -567,20 +567,4 @@ body {
   cursor: url("img/paw-cursor.png") 16 16, auto;
 }
 
-.page-shell[data-work-next] { touch-action: pan-y pinch-zoom; }
-
-@media (prefers-reduced-motion: no-preference) {
-  html:has(.work-enter-next, .work-enter-previous) { overflow-x: clip; }
-
-  .work-enter-next { --work-entry-offset: min(8vw, 72px); }
-  .work-enter-previous { --work-entry-offset: max(-8vw, -72px); }
-
-  .work-enter-next, .work-enter-previous {
-    animation: work-slide-in 280ms ease-out both;
-  }
-
-  @keyframes work-slide-in {
-    from { transform: translateX(var(--work-entry-offset)); opacity: .55; }
-    to { transform: translateX(0); opacity: 1; }
-  }
-}
+.page-shell:has(.contest-slides) { touch-action: pan-y pinch-zoom; }

@@ -1,12 +1,10 @@
 (() => {
   const work = document.querySelector('[data-work-next]');
+  const track = work?.querySelector('.contest-slides');
+  if (!track) return;
   let start = null;
 
-  if (location.hash === '#work-next') work.classList.add('work-enter-next');
-  if (location.hash === '#work-previous') work.classList.add('work-enter-previous');
-
-  const track = work.querySelector('[data-work-slides]');
-  if (track) initializeSlides(track);
+  if (track.hasAttribute('data-work-slides')) initializeSlides(track);
 
   function initializeSlides(track) {
     const slides = Array.from(track.children);
@@ -37,10 +35,7 @@
 
   function move(direction) {
     const event = new CustomEvent('work-navigate', { cancelable: true, detail: direction });
-    if (!work.dispatchEvent(event)) return;
-
-    const page = direction === 'next' ? work.dataset.workNext : work.dataset.workPrevious;
-    location.assign(`${page}#work-${direction}`);
+    return !work.dispatchEvent(event);
   }
 
   work.addEventListener('touchstart', (event) => {
@@ -63,8 +58,7 @@
     const vertical = end.clientY - origin.clientY;
     if (Math.abs(horizontal) < 55 || Math.abs(horizontal) < Math.abs(vertical) * 1.5) return;
 
-    event.preventDefault();
-    move(horizontal < 0 ? 'next' : 'previous');
+    if (move(horizontal < 0 ? 'next' : 'previous')) event.preventDefault();
   }, { passive: false });
 
   document.addEventListener('keydown', (event) => {
@@ -72,7 +66,6 @@
     if (event.target.closest?.('input, textarea, select, [contenteditable]')) return;
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
 
-    event.preventDefault();
-    move(event.key === 'ArrowRight' ? 'next' : 'previous');
+    if (move(event.key === 'ArrowRight' ? 'next' : 'previous')) event.preventDefault();
   });
 })();

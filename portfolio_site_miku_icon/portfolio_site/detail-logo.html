@@ -1,12 +1,45 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ロゴデザイン</title><link rel="stylesheet" href="style.css"><link rel="icon" type="image/png" href="images/miku-tab-icon.png"></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ロゴデザイン</title><link rel="stylesheet" href="style.css?v=20261203-logos"><link rel="icon" type="image/png" href="images/miku-tab-icon.png"></head>
 <body>
 <header class="site-header"><a class="site-logo" href="index.html#home"><span class="logo-mark">✿</span><span>MIKU TODA</span></a><nav class="global-nav"><a href="index.html#home">Home</a><a class="active" href="works.html">Works</a><a href="profile.html">Profile</a></nav></header>
 <main class="page-shell" data-work-previous="detail-business-card.html" data-work-next="detail-shop-card.html">
-<a class="back-link" href="works.html">← 作品一覧に戻る</a>
-<div class="detail-heading"><h1>猫カフェイメージロゴデザイン</h1></div>
-<section class="detail-layout"><img src="images/logo.png" alt="ロゴデザインの作品画像"><div class="detail-copy"><h2>作品について</h2><p>　猫カフェをイメージして書いたロゴです。空想の猫カフェの名前は「With Cat」です。翻訳すると「猫と共に」となります。</p><p>　猫とコーヒーカップを組み合わせることで、猫カフェで過ごす時間を視覚的に表現しました。また、「with」の文字にハートを組み合わせ、猫と一緒に過ごす温かさや親しみやすさを表現しました。</p><p class="tool-label">使用ツール：Illustrator</p></div></section>
+  <div class="contest-toolbar">
+    <a class="back-link" href="works.html">← 作品一覧に戻る</a>
+    <div class="contest-switcher" role="group" aria-label="ロゴデザインを切り替える">
+      <button type="button" aria-controls="cat-logo-slide" aria-pressed="true">猫カフェ</button>
+      <button type="button" aria-controls="dough-logo-slide" aria-pressed="false">ドーナッツ屋</button>
+    </div>
+  </div>
+
+  <div class="contest-viewport">
+    <div class="contest-slides" data-work-slides data-active-slide="0">
+      <section class="contest-slide" id="cat-logo-slide" aria-labelledby="cat-logo-title">
+        <div class="detail-heading"><h1 id="cat-logo-title">猫カフェイメージロゴデザイン</h1></div>
+        <div class="detail-layout">
+          <img src="images/logo.png" alt="ロゴデザインの作品画像">
+          <div class="detail-copy">
+            <h2>作品について</h2>
+            <p>　猫カフェをイメージして書いたロゴです。空想の猫カフェの名前は「With Cat」です。翻訳すると「猫と共に」となります。</p>
+            <p>　猫とコーヒーカップを組み合わせることで、猫カフェで過ごす時間を視覚的に表現しました。また、「with」の文字にハートを組み合わせ、猫と一緒に過ごす温かさや親しみやすさを表現しました。</p>
+            <p class="tool-label">使用ツール：Illustrator</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="contest-slide" id="dough-logo-slide" aria-labelledby="dough-logo-title" inert>
+        <div class="detail-heading"><h1 id="dough-logo-title">架空ドーナッツ屋ロゴデザイン</h1></div>
+        <div class="detail-layout">
+          <img src="images/dough-and-day-logo.png" alt="Dの文字とトングを組み合わせたドーナッツ屋のロゴ">
+          <div class="detail-copy">
+            <h2>作品について</h2>
+            <p>　架空の手作りドーナツ専門店「DOUGH&amp;DAY」のロゴを制作しました。店名の頭文字である「D」とトングを組み合わせ、お店の特徴が伝わるデザインにしました。黄色や茶色はドーナツの生地の色をイメージし、ピンクをアクセントにすることで、かわいらしさを表現しました。手に取ったときに、ワクワクした気持ちや幸せな気持ちになってもらえるようなデザインを目指しました。</p>
+            <p class="tool-label">使用ツール：Illustrator</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
 </main><footer class="site-footer"><p>© 2026 Miku Toda</p></footer>
-<script src="work-swipe.js"></script>
+<script src="work-swipe.js?v=20261203-logos"></script>
 </body></html>

@@ -374,7 +374,7 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .contest-slides { transition: none; }
 }
-#puk-symbol-title { font-size: clamp(17px, 5.1vw, 30px); text-align: center; }
+:is(#puk-symbol-title, #dough-logo-title) { font-size: clamp(17px, 5.1vw, 30px); text-align: center; }
 .contest-description { margin-block-start: 1.8em; }
 #puk-slide .card-slider { width: min(100%, 300px); justify-self: center; }
 #pukSymbolImage { aspect-ratio: 230 / 313; }

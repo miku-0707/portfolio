@@ -5,6 +5,36 @@
   if (location.hash === '#work-next') work.classList.add('work-enter-next');
   if (location.hash === '#work-previous') work.classList.add('work-enter-previous');
 
+  const track = work.querySelector('[data-work-slides]');
+  if (track) initializeSlides(track);
+
+  function initializeSlides(track) {
+    const slides = Array.from(track.children);
+    const buttons = Array.from(work.querySelectorAll('.contest-switcher button'));
+    let active = 0;
+
+    function showSlide(index) {
+      if (index === active) return;
+      if (slides[active].contains(document.activeElement)) buttons[index].focus({ preventScroll: true });
+
+      active = index;
+      track.dataset.activeSlide = String(index);
+      slides.forEach((slide, position) => slide.toggleAttribute('inert', position !== index));
+      buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
+    }
+
+    buttons.forEach((button, index) => button.addEventListener('click', () => showSlide(index)));
+    work.addEventListener('work-navigate', (event) => {
+      const next = active + (event.detail === 'next' ? 1 : -1);
+      if (next < 0 || next >= slides.length) return;
+
+      event.preventDefault();
+      showSlide(next);
+    });
+
+    if (location.hash === '#work-previous') showSlide(slides.length - 1);
+  }
+
   function move(direction) {
     const event = new CustomEvent('work-navigate', { cancelable: true, detail: direction });
     if (!work.dispatchEvent(event)) return;

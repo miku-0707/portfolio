@@ -4,9 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>コンテスト</title>
+  <title>応募作品</title>
   <link rel="stylesheet" href="style.css?v=20261202-contest-3">
   <link rel="icon" type="image/png" href="images/miku-tab-icon.png">
+  <style>
+    .contest-toolbar .contest-switcher { flex-wrap: wrap; }
+    .contest-slides[data-active-slide="2"] {
+      transform: translateX(calc(-200% - var(--contest-slide-gap) - var(--contest-slide-gap)));
+    }
+  </style>
 </head>
 
 <body>
@@ -28,14 +34,15 @@
 
   <div class="contest-toolbar">
     <a class="back-link" href="works.html">← 作品一覧に戻る</a>
-    <div class="contest-switcher" role="group" aria-label="コンテスト作品を切り替える">
+    <div class="contest-switcher" role="group" aria-label="応募作品を切り替える">
       <button type="button" aria-controls="tote-slide" aria-pressed="true">トートバッグ</button>
       <button type="button" aria-controls="puk-slide" aria-pressed="false">劇団プーク</button>
+      <button type="button" aria-controls="guidebook-slide" aria-pressed="false">表紙デザイン</button>
     </div>
   </div>
 
   <div class="contest-viewport">
-    <div class="contest-slides" data-active-slide="0">
+    <div class="contest-slides" data-work-slides data-active-slide="0">
       <section class="contest-slide" id="tote-slide" aria-labelledby="tote-title">
         <div class="detail-heading">
           <h1 id="tote-title">トートバックコンテスト</h1>
@@ -70,6 +77,20 @@
           </div>
         </div>
       </section>
+      <section class="contest-slide" id="guidebook-slide" aria-labelledby="guidebook-title" inert>
+        <div class="detail-heading">
+          <h1 id="guidebook-title">ひとり暮らし GUIDE BOOK</h1>
+        </div>
+        <div class="detail-layout">
+          <img src="images/living-alone-guidebook.png" alt="階段や家電のイラストを使った「ひとり暮らし GUIDE BOOK」の表紙">
+          <div class="detail-copy">
+            <h2>作品について</h2>
+            <p>「学生下宿年鑑2027『はじめてのひとり暮らし GUIDE BOOK』の表紙デザインコンテストに応募するために制作した作品です。」</p>
+            <p>　美術展をモチーフに、ひとり暮らしに必要な家具や家電を絵画のように壁に飾りました。中央の階段と手のイラストは、「こんなものはどう？」と新生活に必要なものを案内している様子を表現しています。また、明るく親しみやすい色合いを使用し、楽しみながらひとり暮らしの準備ができるようなデザインに仕上げました。</p>
+            <p class="tool-label">使用ツール：Illustrator</p>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
 
@@ -80,35 +101,6 @@
 </footer>
 
 <script>
-  (() => {
-    const track = document.querySelector('.contest-slides');
-    const work = track.closest('main');
-    const slides = Array.from(track.children);
-    const buttons = Array.from(work.querySelectorAll('.contest-switcher button'));
-    let active = 0;
-
-    function showSlide(index) {
-      if (index === active) return;
-      if (slides[active].contains(document.activeElement)) buttons[index].focus({ preventScroll: true });
-
-      active = index;
-      track.dataset.activeSlide = String(index);
-      slides.forEach((slide, position) => slide.toggleAttribute('inert', position !== index));
-      buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
-    }
-
-    buttons.forEach((button, index) => button.addEventListener('click', () => showSlide(index)));
-    work.addEventListener('work-navigate', (event) => {
-      const next = active + (event.detail === 'next' ? 1 : -1);
-      if (next < 0 || next >= slides.length) return;
-
-      event.preventDefault();
-      showSlide(next);
-    });
-
-    if (location.hash === '#work-previous') showSlide(slides.length - 1);
-  })();
-
   let isPukFront = true;
 
   function togglePukSymbol(button) {
@@ -119,6 +111,6 @@
     button.textContent = isPukFront ? "モノクロ版 》" : "《 カラー版";
   }
 </script>
-<script src="work-swipe.js?v=20261202-contest"></script>
+<script src="work-swipe.js?v=20261203-logos"></script>
 </body>
 </html>

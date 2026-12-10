@@ -333,6 +333,11 @@ img { display: block; max-width: 100%; }
   font-size: 36px;
   cursor: pointer;
 }
+.detail-copy > p:not(.tool-label, .poster-result),
+.detail-copy > :is(ul, ol) {
+  color: #444444;
+  font-weight: 400;
+}
 .detail-copy h2 { margin: 0 0 8px; font-size: 20px; }
 .detail-copy h2:not(:first-child) { margin-top: 26px; }
 .detail-copy ul { padding-left: 1.2em; }

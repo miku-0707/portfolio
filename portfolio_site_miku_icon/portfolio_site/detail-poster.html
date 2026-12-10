@@ -1,20 +1,70 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>赤い羽根ポスターデザイン</title><link rel="stylesheet" href="style.css"><link rel="icon" type="image/png" href="images/miku-tab-icon.png"></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>赤い羽根ポスター</title><link rel="stylesheet" href="style.css"><link rel="icon" type="image/png" href="images/miku-tab-icon.png">
+<style>
+  .detail-heading--poster {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .poster-entry-label {
+    margin: 0;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--pink-light);
+    color: #9e3c61;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+</style>
+</head>
 <body>
 <header class="site-header"><a class="site-logo" href="index.html#home"><span class="logo-mark">✿</span><span>MIKU TODA</span></a><nav class="global-nav"><a href="index.html#home">Home</a><a class="active" href="works.html">Works</a><a href="profile.html">Profile</a></nav></header>
 <main class="page-shell" data-work-previous="detail-line-ad.html" data-work-next="detail-photoshop.html">
-<a class="back-link" href="works.html">← 作品一覧に戻る</a>
-<div class="detail-heading"><h1>赤い羽根ポスターデザイン</h1></div>
-<section class="detail-layout">
-  <img src="images/red-feather-poster.png" alt="向かい合う2匹の魚と赤い羽根を描いたポスター">
-  <div class="detail-copy">
-    <h2>作品について</h2>
-    <p>赤い羽根共同募金をテーマに制作したポスターです。</p>
-    <p>　2匹のムツゴロウでハートの形を作り、背びれの代わりに赤い羽根を贈ることで、助け合いの心を表現しました。この作品を通して、見る人に思いやりの大切さを感じてもらいたいと思い、制作しました。</p>
-    <p class="tool-label">使用ツール：Illustrator</p>
+  <div class="contest-toolbar">
+    <a class="back-link" href="works.html">← 作品一覧に戻る</a>
+    <div class="contest-switcher" role="group" aria-label="ポスターを切り替える">
+      <button type="button" aria-controls="red-feather-poster-slide" aria-pressed="true">赤い羽根ポスター</button>
+      <button type="button" aria-controls="chikugo-poster-slide" aria-pressed="false">筑後展ポスター</button>
+    </div>
   </div>
-</section>
+  <div class="contest-viewport">
+    <div class="contest-slides" data-work-slides data-active-slide="0">
+      <section class="contest-slide" id="red-feather-poster-slide" aria-labelledby="red-feather-poster-title">
+        <div class="detail-heading detail-heading--poster">
+          <h1 id="red-feather-poster-title">赤い羽根ポスター</h1>
+          <p class="poster-entry-label">応募作品</p>
+        </div>
+        <div class="detail-layout">
+          <img src="images/red-feather-poster.png" alt="向かい合う2匹の魚と赤い羽根を描いたポスター">
+          <div class="detail-copy">
+            <h2>作品について</h2>
+            <p>赤い羽根共同募金をテーマに制作したポスターです。</p>
+            <p>　2匹のムツゴロウでハートの形を作り、背びれの代わりに赤い羽根を贈ることで、助け合いの心を表現しました。この作品を通して、見る人に思いやりの大切さを感じてもらいたいと思い、制作しました。</p>
+            <p class="tool-label">使用ツール：Illustrator</p>
+          </div>
+        </div>
+      </section>
+      <section class="contest-slide" id="chikugo-poster-slide" aria-labelledby="chikugo-poster-title" inert>
+        <div class="detail-heading detail-heading--poster">
+          <h1 id="chikugo-poster-title">筑後展ポスター</h1>
+          <p class="poster-entry-label">入選作品</p>
+        </div>
+        <div class="detail-layout">
+          <img src="images/chikugo-poster.png" alt="夕暮れの分かれ道に立つ黒猫と「自分を見つける旅に出る」の文字を描いたポスター">
+          <div class="detail-copy">
+            <h2>作品について</h2>
+            <p>筑後展に応募するために制作したポスターです。</p>
+            <p>　「自分を見つける旅に出る」というキャッチコピーには、さまざまな経験を通して、まだ知らない自分を見つけていきたいという思いを込めました。分岐する線路は人生のさまざまな選択肢を表し、自由の象徴である猫が、どの道に進めばいいのか迷っている様子を描きました。この作品が、見る人にとって自分自身やこれからの進む道について考えるきっかけになればと思います。</p>
+            <p class="poster-result"><strong>制作実績：筑後展 入選</strong></p>
+            <p class="tool-label">使用ツール：Illustrator</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
 </main><footer class="site-footer"><p>© 2026 Miku Toda</p></footer>
-<script src="work-swipe.js"></script>
+<script src="work-swipe.js?v=20261203-logos"></script>
 </body></html>

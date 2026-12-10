@@ -18,12 +18,39 @@
     font-weight: 600;
     line-height: 1.4;
   }
+
+  @media (max-width: 460px) {
+    .poster-toolbar {
+      flex-wrap: nowrap;
+      column-gap: 8px;
+    }
+
+    .poster-toolbar .back-link {
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .poster-toolbar .contest-switcher {
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      touch-action: pan-x pan-y pinch-zoom;
+    }
+
+    .poster-toolbar .contest-switcher button {
+      flex: 0 0 auto;
+      min-height: 40px;
+      padding-inline: 10px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+  }
 </style>
 </head>
 <body>
 <header class="site-header"><a class="site-logo" href="index.html#home"><span class="logo-mark">✿</span><span>MIKU TODA</span></a><nav class="global-nav"><a href="index.html#home">Home</a><a class="active" href="works.html">Works</a><a href="profile.html">Profile</a></nav></header>
 <main class="page-shell" data-work-previous="detail-line-ad.html" data-work-next="detail-photoshop.html">
-  <div class="contest-toolbar">
+  <div class="contest-toolbar poster-toolbar">
     <a class="back-link" href="works.html">← 作品一覧に戻る</a>
     <div class="contest-switcher" role="group" aria-label="ポスターを切り替える">
       <button type="button" aria-controls="red-feather-poster-slide" aria-pressed="true">赤い羽根ポスター</button>
@@ -67,4 +94,12 @@
   </div>
 </main><footer class="site-footer"><p>© 2026 Miku Toda</p></footer>
 <script src="work-swipe.js?v=20261203-logos"></script>
+<script>
+  const posterButtons = document.querySelector('.poster-toolbar .contest-switcher');
+  posterButtons.addEventListener('touchstart', (event) => {
+    if (posterButtons.scrollWidth > posterButtons.clientWidth) {
+      event.stopPropagation();
+    }
+  }, { passive: true });
+</script>
 </body></html>

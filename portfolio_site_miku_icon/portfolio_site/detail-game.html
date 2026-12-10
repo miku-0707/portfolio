@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ねこまちテトリス</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="images/miku-tab-icon.png">
+  <style>
+    .game-play-link { width: fit-content; }
+    .game-preview {
+      display: block;
+      width: min(100%, 760px);
+      height: auto;
+      border-radius: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-logo" href="index.html#home"><span class="logo-mark">✿</span><span>MIKU TODA</span></a>
+    <nav class="global-nav">
+      <a href="index.html#home">Home</a>
+      <a class="active" href="works.html">Works</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+  </header>
+  <main class="page-shell" data-work-previous="detail-flyer.html" data-work-next="detail-illustration.html">
+    <a class="back-link" href="works.html">← 作品一覧に戻る</a>
+    <div class="detail-heading"><h1>ねこまちテトリス</h1></div>
+    <div class="work-summary">
+      <img class="game-preview" src="images/nekomachi-preview.png" width="1024" height="600" alt="猫のドット絵とブロックが並んだ「ねこまちテトリス」のプレイ画面">
+      <p>猫のドット絵を使った落ちものパズルゲームです。</p>
+      <a class="card-face-toggle game-play-link" href="nekomachi-game.html" target="_blank" rel="noopener">ゲームで遊ぶ（別タブ）</a>
+    </div>
+  </main>
+  <footer class="site-footer"><p>© 2026 Miku Toda</p></footer>
+  <script src="work-swipe.js"></script>
+</body>
+</html>

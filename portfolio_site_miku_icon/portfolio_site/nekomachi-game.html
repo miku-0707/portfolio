@@ -54,6 +54,21 @@ html{overflow-x:hidden;overflow-y:auto}body{min-width:0;min-height:100dvh}#viewp
 .game-stage[data-layout="narrow"] main{grid-template-columns:324px;gap:14px;padding:0}.game-stage[data-layout="narrow"] .left-panel{grid-row:1;grid-column:1;grid-template-columns:1fr 1fr;gap:9px}.game-stage[data-layout="narrow"] .stats{grid-column:2;grid-row:1;grid-template-columns:1fr 1fr;order:0;padding:8px 6px;gap:5px;align-self:stretch;align-items:center}.game-stage[data-layout="narrow"] .stats>div:first-child .small-label{font-size:8px;margin:0;padding:0;background:none;border:0;min-height:0;text-shadow:none;color:#556e75}.game-stage[data-layout="narrow"] .stats strong{font-size:25px;margin:9px 0}.game-stage[data-layout="narrow"] .stats>div+div{padding:9px 5px}.game-stage[data-layout="narrow"] .stats>div+div .small-label{font-size:8px}.game-stage[data-layout="narrow"] .stats>div+div strong{font-size:23px}.game-stage[data-layout="narrow"] #level-cat{display:none}.game-stage[data-layout="narrow"] .score-card{grid-column:1;grid-row:1;padding:0 8px 10px}.game-stage[data-layout="narrow"] .score-card>.small-label{margin:0 -8px 10px;font-size:12px;padding:10px 6px;min-height:35px}.game-stage[data-layout="narrow"] .score{font-size:22px;margin:10px 0}.game-stage[data-layout="narrow"] .best{font-size:8px;padding-top:9px}.game-stage[data-layout="narrow"] .restart{grid-column:1/-1;grid-row:2;padding:9px}.game-stage[data-layout="narrow"] .game-area{grid-column:1;grid-row:2;width:324px;padding:0 8px}.game-stage[data-layout="narrow"] .game-area:before,.game-stage[data-layout="narrow"] .game-area:after{width:10px;border-width:2px}.game-stage[data-layout="narrow"] .right-panel{grid-column:1;grid-row:4;grid-template-columns:1fr 1fr;gap:12px}.game-stage[data-layout="narrow"] .piece-card{padding-left:8px;padding-right:8px}.game-stage[data-layout="narrow"] .piece-card .small-label{margin-left:-8px;margin-right:-8px;font-size:13px}.game-stage[data-layout="narrow"] .hold-card .small-label kbd{display:none}.game-stage[data-layout="narrow"] .collection{display:none}.game-stage[data-layout="narrow"] .touch-controls{display:grid;grid-column:1;grid-row:3;grid-template-columns:repeat(3,1fr);gap:8px}.game-stage[data-layout="narrow"] .touch-controls button{padding:13px 5px;border:3px solid #737e82;background:#fff9df;box-shadow:2px 2px #87b4b1;font-size:12px;touch-action:none}.game-stage[data-layout="narrow"] .touch-controls button:nth-child(3){background:#f7ce94}
 
 #game-anchor{position:absolute;left:8px;top:8px;width:max-content}#game-stage{position:relative;top:0;left:0;transform:none;transform-origin:top left}
+html[data-game-layout="narrow"],
+html[data-game-layout="narrow"] body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+}
+
+#viewport-fit[data-layout="narrow"] {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+  touch-action: pan-y pinch-zoom;
+}
+
 #viewport-fit[data-layout="narrow"] #game-anchor {
   position: relative;
   inset: auto;
@@ -61,7 +76,8 @@ html{overflow-x:hidden;overflow-y:auto}body{min-width:0;min-height:100dvh}#viewp
 }
 
 .game-stage[data-layout="narrow"] {
-  --phone-board-width: min(calc(100vw - 120px), 284px, max(144px, calc((100svh - 240px) / 2)));
+  --phone-board-limit: max(154px, calc((100vh - 234px) / 2));
+  --phone-board-limit: max(154px, calc((100svh - 234px) / 2));
   width: 100%;
 }
 
@@ -70,10 +86,10 @@ html{overflow-x:hidden;overflow-y:auto}body{min-width:0;min-height:100dvh}#viewp
 .game-stage[data-layout="narrow"] h1 .title-cat { width: 24px; height: 24px; }
 
 .game-stage[data-layout="narrow"] main {
-  width: min(100%, 420px);
-  grid-template-columns: minmax(0, 1fr) 76px;
-  gap: 8px;
-  padding: 0 10px;
+  width: min(100%, 400px);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 0 12px;
 }
 
 .game-stage[data-layout="narrow"] .left-panel {
@@ -99,40 +115,41 @@ html{overflow-x:hidden;overflow-y:auto}body{min-width:0;min-height:100dvh}#viewp
   text-shadow: none;
 }
 
-.game-stage[data-layout="narrow"] .score { margin: 4px 0; font-size: 16px; }
-.game-stage[data-layout="narrow"] .best { padding-top: 3px; font-size: 7px; }
+.game-stage[data-layout="narrow"] .score { margin: 3px 0; font-size: 17px; }
+.game-stage[data-layout="narrow"] .best { padding-top: 3px; font-size: 8px; }
 .game-stage[data-layout="narrow"] .stats > div + div { padding: 4px 2px; }
 .game-stage[data-layout="narrow"] .stats strong { margin: 5px 0 0; font-size: 17px; }
 .game-stage[data-layout="narrow"] .restart { display: none; }
 
 .game-stage[data-layout="narrow"] .game-area {
   justify-self: center;
-  width: calc(var(--phone-board-width) + 12px);
+  width: min(100%, 332px, calc(var(--phone-board-limit) + 12px));
   padding: 0 3px;
   border-width: 3px;
 }
 
 .game-stage[data-layout="narrow"] .game-area::before,
 .game-stage[data-layout="narrow"] .game-area::after { display: none; }
-.game-stage[data-layout="narrow"] .game-top { height: 42px; }
-.game-stage[data-layout="narrow"] .game-top button { width: 42px; height: 40px; }
-.game-stage[data-layout="narrow"] .board-wrap { width: var(--phone-board-width); height: auto; }
-.game-stage[data-layout="narrow"] :is(.game-bottom, .board-base) { height: 12px; }
-.game-stage[data-layout="narrow"] .game-bottom { font-size: 5px; }
+.game-stage[data-layout="narrow"] .game-top { height: 44px; font-size: 9px; }
+.game-stage[data-layout="narrow"] .game-top button { width: 44px; height: 42px; }
+.game-stage[data-layout="narrow"] .board-wrap { width: 100%; height: auto; }
+.game-stage[data-layout="narrow"] .board-base { display: none; }
+.game-stage[data-layout="narrow"] .game-bottom { height: 14px; font-size: 8px; }
 .game-stage[data-layout="narrow"] .game-bottom > span:first-child { display: none; }
 .game-stage[data-layout="narrow"] .overlay { padding: 6px; }
 .game-stage[data-layout="narrow"] #mascot { width: 54px; height: 54px; margin-bottom: 5px; }
-.game-stage[data-layout="narrow"] .overlay h2 { font-size: 15px; margin: 6px 0 3px; }
-.game-stage[data-layout="narrow"] .overlay p { font-size: 11px; margin: 6px 0 10px; }
-.game-stage[data-layout="narrow"] .primary { min-height: 44px; font-size: 12px; padding: 9px 6px; }
-.game-stage[data-layout="narrow"] .overlay small { margin-top: 10px; font-size: 10px; }
+.game-stage[data-layout="narrow"] .overlay h2 { font-size: 16px; margin: 6px 0 3px; }
+.game-stage[data-layout="narrow"] .overlay p { font-size: 12px; margin: 6px 0 10px; }
+.game-stage[data-layout="narrow"] .primary { min-height: 44px; font-size: 14px; padding: 9px 6px; }
+.game-stage[data-layout="narrow"] .overlay small { margin-top: 10px; font-size: 11px; }
 .game-stage[data-layout="narrow"] .keyboard-tip,
 .game-stage:not([data-layout="narrow"]) .touch-tip { display: none; }
 
 .game-stage[data-layout="narrow"] .right-panel {
-  grid-column: 2;
-  grid-row: 2;
-  grid-template-columns: minmax(0, 1fr);
+  grid-column: 1;
+  grid-row: 4;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 8px;
 }
 
@@ -143,11 +160,11 @@ html{overflow-x:hidden;overflow-y:auto}body{min-width:0;min-height:100dvh}#viewp
   padding: 6px 2px;
   font-size: 10px;
 }
-.game-stage[data-layout="narrow"] .piece-card canvas { width: 100%; }
+.game-stage[data-layout="narrow"] .piece-card canvas { width: min(100%, 64px); }
 .game-stage[data-layout="narrow"] .hold-hint { display: none; }
 
 .game-stage[data-layout="narrow"] .touch-controls { grid-column: 1 / -1; gap: 6px; }
-.game-stage[data-layout="narrow"] .touch-controls button { min-height: 44px; padding: 5px; font-size: 14px; }
+.game-stage[data-layout="narrow"] .touch-controls button { min-height: 44px; padding: 5px; font-size: 15px; }
 .game-stage[data-layout="narrow"] .town { margin-top: 8px; height: 48px; }
 .game-stage[data-layout="narrow"] .town canvas { height: 48px; }
 
@@ -425,6 +442,7 @@ decorations();board=emptyBoard();queue=['T','I','L'];draw();previews();requestAn
 
   if (compact) {
     if (host.dataset.layout !== 'narrow') {
+      document.documentElement.dataset.gameLayout = 'narrow';
       host.dataset.layout = stage.dataset.layout = 'narrow';
       stage.style.removeProperty('width');
       stage.style.removeProperty('zoom');
@@ -440,6 +458,7 @@ decorations();board=emptyBoard();queue=['T','I','L'];draw();previews();requestAn
   const wide = width >= 1000 && width >= height * 1.35 &&
     (width >= 1400 || Boolean(document.fullscreenElement));
   const baseWidth = wide ? 1000 : 800;
+  document.documentElement.dataset.gameLayout = wide ? 'wide' : 'desktop';
   host.dataset.layout = stage.dataset.layout = wide ? 'wide' : 'desktop';
   stage.style.width = baseWidth + 'px';
   // offsetHeight is deliberately untransformed, so a previous scale cannot

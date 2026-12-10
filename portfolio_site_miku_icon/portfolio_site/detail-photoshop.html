@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>フォトショップ </title>
+  <title>フォトショップ</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" href="images/miku-tab-icon.png">
 </head>
@@ -26,23 +26,41 @@
 
   <main class="page-shell" data-work-previous="detail-poster.html" data-work-next="detail-contest.html">
 
-    <a class="back-link" href="works.html">
-      ← 作品一覧に戻る
-    </a>
-
-    <div class="detail-heading">
-      <h1>花コラージュ</h1>
+    <div class="contest-toolbar">
+      <a class="back-link" href="works.html">← 作品一覧に戻る</a>
+      <div class="contest-switcher" role="group" aria-label="フォトショップ作品を切り替える">
+        <button type="button" aria-controls="flower-collage-slide" aria-pressed="true">花コラージュ</button>
+        <button type="button" aria-controls="dm-postcard-slide" aria-pressed="false">DMハガキ</button>
+      </div>
     </div>
 
-    <section class="detail-layout">
-      <img src="images/photoshop.png" alt="フォトショップの作品画像">
+    <div class="contest-viewport">
+      <div class="contest-slides" data-work-slides data-active-slide="0">
+        <section class="contest-slide" id="flower-collage-slide" aria-labelledby="flower-collage-title">
+          <div class="detail-heading"><h1 id="flower-collage-title">花コラージュ</h1></div>
+          <div class="detail-layout">
+            <img src="images/photoshop.png" alt="フォトショップの作品画像">
+            <div class="detail-copy">
+              <h2>作品について</h2>
+              <p>　作品タイトルは、「虹へ導かれる四季の楽園」です。カフェに飾ってあることを想定し考え、季節の美しさと幻想的な雰囲気を表現したいと思い制作しました。</p>
+              <p class="tool-label">使用ツール：Photoshop</p>
+            </div>
+          </div>
+        </section>
 
-      <div class="detail-copy">
-        <h2>作品について</h2>
-        <p>　作品タイトルは、「虹へ導かれる四季の楽園」です。カフェに飾ってあることを想定し考え、季節の美しさと幻想的な雰囲気を表現したいと思い制作しました。
-        <p class="tool-label">使用ツール：Photoshop</p>
+        <section class="contest-slide" id="dm-postcard-slide" aria-labelledby="dm-postcard-title" inert>
+          <div class="detail-heading"><h1 id="dm-postcard-title">DMハガキ</h1></div>
+          <div class="detail-layout">
+            <img src="images/dm-postcard.png" alt="愛猫たちの写真を合成した写真展の案内ハガキ">
+            <div class="detail-copy">
+              <h2>作品について</h2>
+              <p>　写真は、かわいい・面白い系で作成しています。写真は、「行事を眺めて日差しで眠くなってしまう愛猫たち」です。また、「入場無料」を下に配置し、最後に目に入る情報として印象に残るようにしました。フォントは、読みやすさと写真に合わせた明るさで選びました。似た情報は、分かりやすいように近くに配置しています。</p>
+              <p class="tool-label">使用ツール：Photoshop</p>
+            </div>
+          </div>
+        </section>
       </div>
-    </section>
+    </div>
 
   </main>
 
@@ -50,7 +68,7 @@
     <p>© 2026 Miku Toda</p>
   </footer>
 
-<script src="work-swipe.js"></script>
+<script src="work-swipe.js?v=20261203-logos"></script>
 </body>
 
 </html

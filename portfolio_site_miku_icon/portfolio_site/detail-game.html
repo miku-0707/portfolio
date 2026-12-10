@@ -7,7 +7,12 @@
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" href="images/miku-tab-icon.png">
   <style>
-    .game-play-link { width: fit-content; }
+    .game-play-link {
+      display: grid;
+      place-items: center;
+      justify-self: center;
+      width: min(100%, 180px);
+    }
     .game-preview {
       display: block;
       width: min(100%, 760px);
@@ -31,7 +36,7 @@
     <div class="work-summary">
       <img class="game-preview" src="images/nekomachi-preview.png" width="1024" height="600" alt="猫のドット絵とブロックが並んだ「ねこまちテトリス」のプレイ画面">
       <p>猫のドット絵を使った落ちものパズルゲームです。</p>
-      <a class="card-face-toggle game-play-link" href="nekomachi-game.html" target="_blank" rel="noopener">ゲームで遊ぶ（別タブ）</a>
+      <a class="card-face-toggle game-play-link" href="nekomachi-game.html" target="_blank" rel="noopener">ゲームで遊ぶ</a>
     </div>
   </main>
   <footer class="site-footer"><p>© 2026 Miku Toda</p></footer>

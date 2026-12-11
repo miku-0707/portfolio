@@ -175,8 +175,10 @@ html[data-game-layout="narrow"] body {
 
 .game-stage[data-layout="narrow"] .touch-controls { grid-column: 1 / -1; grid-row: 2; gap: 6px; }
 .game-stage[data-layout="narrow"] .touch-controls button { min-height: 44px; padding: 5px; font-size: 15px; }
-.game-stage[data-layout="narrow"] .town { margin-top: 8px; height: 48px; }
-.game-stage[data-layout="narrow"] .town canvas { height: 48px; }
+.game-stage[data-layout="narrow"] .town { margin-top: 8px; }
+.game-stage:is([data-layout="narrow"], [data-layout="wide"]) :is(.town, .town canvas) {
+  height: 74px;
+}
 .game-stage[data-layout="narrow"] footer > span:first-child { display: none; }
 
 @media (orientation: landscape) and (max-height: 550px) {
@@ -194,8 +196,6 @@ html[data-game-layout="narrow"] body {
 }
 
 .game-stage[data-layout="wide"] h1 { font-size: 26px; }
-.game-stage[data-layout="wide"] .town,
-.game-stage[data-layout="wide"] .town canvas { height: 56px; }
 .game-stage[data-layout="wide"] .game-top { font-size: 9px; }
 @media (any-pointer: coarse) {
   .game-stage[data-layout="wide"] .touch-controls {
@@ -390,9 +390,14 @@ function drawTown(){
  const ground=h-16;c.fillStyle='#72868c';c.fillRect(0,ground,w,16);c.fillStyle='#b9c8bf';c.fillRect(0,ground+3,w,13);
  for(let y=ground+4;y<h;y+=7)for(let x=0;x<w;x+=18){c.fillStyle='#e1e5d4';c.fillRect(x+(y%2)*7,y,13,2);c.fillStyle='#8faaa9';c.fillRect(x+11,y+3,3,3)}
  const neighbors=[['#e5ad65','#fff0d0','sit'],['#333b50','#b4bbce','sleep'],['#fbf3dc','#fff9e9','walk'],['#9baab9','#e8eddf','sit'],['#e9b26e','#fff0da','walk'],['#d8dfe0','#f9f4df','sleep'],['#333b50','#eef1d9','sit'],['#faf2d9','#e3d9c2','sleep'],['#8e9fba','#e6ecdd','walk'],['#dfaa69','#fff0d3','sit'],['#e2c294','#fff4dc','sleep'],['#b5c3cb','#f8f4df','walk']];
- const p=w>=900?3:2,count=Math.max(3,Math.min(12,Math.floor(w/(p*36+10)))),slot=Math.floor(w/count);
+ const preferredScale = w >= 900 ? 3 : 2;
+ const maxCatHeight = 26;
+ const p = Math.min(preferredScale, Math.floor(ground / maxCatHeight));
+ if (p < 1) return;
+ const count = Math.max(3, Math.min(12, Math.floor(w / (preferredScale * 36 + 10))));
+ const slot = Math.floor(w / count);
  for(let i=0;i<count;i++){
-  const [fur,patch,pose]=neighbors[i%neighbors.length],cw=pose==='sit'?26:36,x=Math.round(i*slot+(slot-cw*p)/2),height=pose==='sleep'?18:26,y=ground-height*p;
+  const [fur,patch,pose]=neighbors[i%neighbors.length],cw=pose==='sit'?26:36,x=Math.round(i*slot+(slot-cw*p)/2),height=pose==='sleep'?18:maxCatHeight,y=ground-height*p;
   if(pose==='sleep')sleepingCat(c,x,y,fur,patch,p);else if(pose==='walk')walkingCat(c,x,y,fur,patch,i,p);else{streetCat(c,x,y,fur,patch,i,p);if(fur==='#333b50'){c.fillStyle='#fff4cf';c.fillRect(x+7*p,y+10*p,2*p,p);c.fillRect(x+16*p,y+10*p,2*p,p)}}
  }
 }

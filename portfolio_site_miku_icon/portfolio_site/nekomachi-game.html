@@ -392,7 +392,8 @@ function drawTown(){
  const neighbors=[['#e5ad65','#fff0d0','sit'],['#333b50','#b4bbce','sleep'],['#fbf3dc','#fff9e9','walk'],['#9baab9','#e8eddf','sit'],['#e9b26e','#fff0da','walk'],['#d8dfe0','#f9f4df','sleep'],['#333b50','#eef1d9','sit'],['#faf2d9','#e3d9c2','sleep'],['#8e9fba','#e6ecdd','walk'],['#dfaa69','#fff0d3','sit'],['#e2c294','#fff4dc','sleep'],['#b5c3cb','#f8f4df','walk']];
  const preferredScale = w >= 900 ? 3 : 2;
  const standingHeight = 26;
- const p = Math.min(preferredScale, Math.floor(ground / standingHeight));
+ const mobile = canvas.closest('.game-stage').dataset.layout === 'narrow';
+ const p = mobile ? Math.min(preferredScale, Math.floor(ground / standingHeight)) : preferredScale;
  if (p < 1) return;
  const count = Math.max(3, Math.min(12, Math.floor(w / (preferredScale * 36 + 10))));
  const slot = Math.floor(w / count);
